@@ -1,0 +1,608 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #245b46;
+    --green-dark: #173d30;
+    --green-light: #eaf2ec;
+    --gold: #bd9b60;
+    --text: #26372e;
+    --muted: #718078;
+    --white: #ffffff;
+    --background: #f8faf7;
+    --shadow: 0 12px 35px rgba(30, 70, 50, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.9;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* شريط التنقل */
+
+.header {
+    width: 100%;
+    min-height: 82px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(255,255,255,0.96);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.04);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--green);
+    font-size: 20px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: white;
+    border-radius: 14px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--green);
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: var(--green);
+    color: white;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* بيانات الطالب والمدرسة */
+
+.student-info {
+    width: 88%;
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+    background: linear-gradient(120deg, #edf4ee, #e4eee6);
+    border: 1px solid #dce8dd;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.student-info-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: white;
+    color: var(--gold);
+    border-radius: 15px;
+    font-size: 25px;
+}
+
+.student-info span {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.student-info h2 {
+    color: var(--green-dark);
+    font-size: 20px;
+    font-weight: 800;
+    margin: 3px 0;
+}
+
+.student-info p {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* الواجهة الرئيسية */
+
+.hero {
+    min-height: 530px;
+    padding: 75px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background: linear-gradient(120deg, #edf4ee, #f8faf7 65%, #e4eee6);
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    color: var(--green-dark);
+    font-size: clamp(35px, 5vw, 62px);
+    line-height: 1.4;
+    margin: 14px 0;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--green);
+    font-size: 0.55em;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 570px;
+    font-size: 16px;
+}
+
+.hero-decoration {
+    flex: 0 1 390px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 370px;
+    height: 430px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 180px 180px 25px 25px;
+    border: 8px solid white;
+    box-shadow: var(--shadow);
+}
+
+.hero-circle {
+    width: 260px;
+    height: 260px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--green);
+    background: rgba(255,255,255,0.6);
+}
+
+.hero-circle span {
+    font-size: 55px;
+    font-weight: 800;
+}
+
+.hero-circle small {
+    color: var(--muted);
+}
+
+/* الأزرار */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 28px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.btn.primary {
+    background: var(--green);
+    color: white;
+}
+
+.btn.secondary {
+    border: 1px solid var(--green);
+    color: var(--green);
+    background: white;
+}
+
+/* الأقسام */
+
+.section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 38px;
+}
+
+.section-heading h2 {
+    color: var(--green-dark);
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.intro-box {
+    max-width: 950px;
+    margin: auto;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background: white;
+    border: 1px solid #e8eee9;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.intro-mark {
+    min-width: 150px;
+    min-height: 120px;
+    display: grid;
+    place-items: center;
+    background: var(--green-light);
+    border-radius: 18px;
+    color: var(--green);
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.intro-mark img {
+    width: 130px;
+    height: 110px;
+    object-fit: contain;
+}
+
+.intro-box h3 {
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.intro-box p {
+    color: var(--muted);
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--green);
+    font-weight: 800;
+}
+
+/* البطاقات */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    position: relative;
+    padding: 27px;
+    background: white;
+    border: 1px solid #e8eee9;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(30,70,50,0.14);
+}
+
+.card-number {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.card-icon {
+    color: var(--green);
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.card h3 {
+    color: var(--green-dark);
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card > span {
+    display: inline-block;
+    color: var(--green);
+    font-weight: 800;
+    margin-top: 16px;
+}
+
+.card-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 13px;
+    margin: 14px 0;
+}
+
+/* الاقتباس والخاتمة */
+
+.quote-section {
+    margin: 35px 8% 75px;
+    padding: 65px 25px;
+    text-align: center;
+    border-radius: 25px;
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    color: white;
+}
+
+.quote-section span {
+    color: #e2c58d;
+    font-weight: 800;
+}
+
+.quote-section h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.quote-section p {
+    color: #e0eae3;
+    margin-bottom: 22px;
+}
+
+.quote-section .btn {
+    background: white;
+    color: var(--green);
+}
+
+/* التذييل */
+
+.footer {
+    padding: 35px 8%;
+    text-align: center;
+    background: #173d30;
+    color: #e7eee9;
+}
+
+.footer .logo {
+    justify-content: center;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.footer .logo-icon {
+    background: white;
+    color: var(--green);
+}
+
+.footer p,
+.footer small {
+    color: #c5d5ca;
+}
+
+/* زر العودة للأعلى */
+
+.top-button {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 13px;
+    background: var(--green);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 900;
+}
+
+.top-button.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* الحركات */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* تجاوب الجوال */
+
+@media (max-width: 900px) {
+    .nav {
+        gap: 12px;
+    }
+
+    .nav a {
+        font-size: 12px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 55px 6%;
+    }
+}
+
+@media (max-width: 650px) {
+    .header {
+        padding: 13px 5%;
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-top: 10px;
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .nav a {
+        padding: 9px 5px;
+        border-top: 1px solid #edf1ed;
+        font-size: 14px;
+    }
+
+    .student-info {
+        flex-direction: column;
+        gap: 8px;
+        padding: 20px;
+    }
+
+    .student-info h2 {
+        font-size: 17px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 6%;
+    }
+
+    .hero-content {
+        order: 1;
+    }
+
+    .hero-decoration {
+        order: 0;
+        width: 100%;
+    }
+
+    .hero-image {
+        height: 330px;
+        max-width: 280px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .quote-section {
+        margin: 20px 5% 50px;
+    }
+
+    .quote-section h2 {
+        font-size: 25px;
+    }
+}
